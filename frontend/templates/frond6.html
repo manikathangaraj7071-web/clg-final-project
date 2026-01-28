@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Domain Selection</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #1e3c72, #2a5298);
+        text-align: center;
+        color: white;
+      }
+
+      .container {
+        margin-top: 80px;
+      }
+
+      .domain-btn {
+        display: block;
+        width: 300px;
+        margin: 15px auto;
+        padding: 15px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: white;
+      }
+
+      .domain-btn a {
+        text-decoration: none;
+        color: #1e3c72;
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Select Your company</h1>
+
+      <button
+        class="domain-btn"
+        onclick="selectDomain('Amazon web services', '{{ url_for('open_page', pagename='03') }}')"
+      >
+        <a href="{{ url_for('open_page', pagename='03') }}">
+          Amazon web services
+        </a>
+      </button>
+
+      <button
+        class="domain-btn"
+        onclick="selectDomain('Microsoft Azure', '{{ url_for('open_page', pagename='04') }}')"
+      >
+        <a href="{{ url_for('open_page', pagename='04') }}">
+          Microsoft Azure
+        </a>
+      </button>
+
+      <button
+        class="domain-btn"
+        onclick="selectDomain('google cloud Platform', '{{ url_for('open_page', pagename='05') }}')"
+      >
+        <a href="{{ url_for('open_page', pagename='05') }}">
+          google cloud Platform
+        </a>
+      </button>
+
+      <button
+        class="domain-btn"
+        onclick="selectDomain('IBM cloud', '{{ url_for('open_page', pagename='06') }}')"
+      >
+        <a href="{{ url_for('open_page', pagename='06') }}"> IBM cloud </a>
+      </button>
+
+      <button
+        class="domain-btn"
+        onclick="selectDomain(
+          'Oracle Cloud Infrastructure (OCI)',
+          '{{ url_for('open_page', pagename='07') }}'
+        )"
+      >
+        <a href="{{ url_for('open_page', pagename='07') }}">
+          Oracle Cloud Infrastructure (OCI)
+        </a>
+      </button>
+
+      <button
+        class="domain-btn"
+        onclick="selectDomain('Alibaba Cloud', '{{ url_for('open_page', pagename='08') }}')"
+      >
+        <a href="{{ url_for('open_page', pagename='08') }}"> Alibaba Cloud </a>
+      </button>
+
+      <button
+        class="domain-btn"
+        onclick="selectDomain('Salesforce', '{{ url_for('open_page', pagename='09') }}')"
+      >
+        <a href="{{ url_for('open_page', pagename='09') }}"> Salesforce </a>
+      </button>
+
+      <button
+        class="domain-btn"
+        onclick="selectDomain('DigitalOcean', '{{ url_for('open_page', pagename='09') }}')"
+      >
+        <a href="{{ url_for('open_page', pagename='09') }}"> DigitalOcean </a>
+      </button>
+    </div>
+
+    <script>
+      function selectDomain(domain, url) {
+        // Save selected domain
+        localStorage.setItem("selectedDomain", domain);
+
+        // Redirect using Flask route
+        window.location.href = url;
+      }
+    </script>
+  </body>
+</html>

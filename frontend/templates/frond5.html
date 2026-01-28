@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Job & Learning Recommendation Portal</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #1f4037, #99f2c8);
+        min-height: 100vh;
+      }
+
+      /* Header */
+      header {
+        background-color: #0f172a;
+        padding: 20px;
+        text-align: center;
+        color: white;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 32px;
+      }
+
+      header p {
+        margin-top: 8px;
+        font-size: 16px;
+        color: #cbd5e1;
+      }
+
+      /* Main Section */
+      .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .container h2 {
+        color: #0f172a;
+        font-size: 28px;
+        margin-bottom: 30px;
+      }
+
+      /* Domain Cards */
+      .domain-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+      }
+
+      .domain-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        cursor: pointer;
+      }
+
+      .domain-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      .domain-card img {
+        width: 70px;
+        margin-bottom: 15px;
+      }
+
+      .domain-card h3 {
+        font-size: 20px;
+        color: #0f172a;
+        margin-bottom: 10px;
+      }
+
+      .domain-card p {
+        font-size: 14px;
+        color: #475569;
+        line-height: 1.6;
+      }
+
+      /* Upcoming Hiring Drives */
+      .upcoming-section {
+        margin-top: 60px;
+        text-align: left;
+      }
+
+      .upcoming-section h2 {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .drive-list {
+        list-style: decimal;
+        padding-left: 20px;
+        margin: 0;
+      }
+
+      .drive-list li {
+        margin-bottom: 25px;
+      }
+
+      .drive-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .drive-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .drive-logo {
+        width: 90px;
+        object-fit: contain;
+      }
+
+      .drive-details {
+        flex: 1;
+      }
+
+      .drive-details h3 {
+        margin: 0;
+        font-size: 18px;
+        color: #0f172a;
+      }
+
+      .drive-details p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #475569;
+      }
+
+      .tags {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 10px 0;
+      }
+
+      .tag {
+        background: #e2e8f0;
+        color: #0f172a;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+      }
+
+      .tag.deadline {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+
+      .apply-btn {
+        display: inline-block;
+        background: #0f172a;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+        margin-top: 10px;
+        transition: background 0.3s;
+      }
+
+      .apply-btn:hover {
+        background: #020617;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #0f172a;
+        color: #cbd5e1;
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Job & Learning Recommendation System</h1>
+      <p>Choose your domain to explore jobs, skills, and learning paths</p>
+    </header>
+
+    <div class="container">
+      <h2>Select Your Domain</h2>
+
+      <div class="domain-grid">
+        <div class="domain-card">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/4149/4149678.png"
+            alt="Cloud Computing"
+          />
+          <h3>
+            <a href="{{ url_for('open_page', pagename='frond6') }}"
+              >Cloud Computing</a
+            >
+          </h3>
+          <p>
+            Explore cloud platforms, virtualization, DevOps, and
+            infrastructure-related job roles.
+          </p>
+        </div>
+
+        <div class="domain-card">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/2721/2721297.png"
+            alt="Software Development"
+          />
+          <h3>
+            <a href="{{ url_for('open_page', pagename='frond7') }}"
+              >Software Development</a
+            >
+          </h3>
+          <p>
+            Learn programming, web development, application design, and software
+            engineering skills.
+          </p>
+        </div>
+
+        <div class="domain-card">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/4727/4727496.png"
+            alt="Data Analytics"
+          />
+          <h3>
+            <a href="{{ url_for('open_page', pagename='frond8') }}"
+              >Data Analytics</a
+            >
+          </h3>
+          <p>
+            Understand data analysis, visualization, statistics, and business
+            intelligence tools.
+          </p>
+        </div>
+
+        <div class="domain-card">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
+            alt="AI & Machine Learning"
+          />
+          <h3>
+            <a href="{{ url_for('open_page', pagename='frond8') }}">AI & Machine Learning</a>
+          <p>
+            Work with artificial intelligence, machine learning models, and
+            smart applications.
+          </p>
+        </div>
+      </div>
+
+      <!-- Upcoming Hiring Drives -->
+      <div class="upcoming-section">
+        <h2>Upcoming Hiring Drives</h2>
+        <ol class="drive-list">
+          <!-- 1. TCS -->
+          <li>
+            <div class="drive-card">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg"
+                class="drive-logo"
+                alt="TCS Logo"
+              />
+              <div class="drive-details">
+                <h3>Tata Consultancy Services (TCS)</h3>
+                <p>Role: Assistant System Engineer</p>
+                <div class="tags">
+                  <span class="tag">Freshers</span>
+                  <span class="tag">Online Test</span>
+                  <span class="tag deadline">Ends: 31 March 2026</span>
+                </div>
+                 <a href="{{ url_for('open_page', pagename='11') }}" target="_blank" class="apply-btn">Apply Now
+</a>
+              </div>
+            </div>
+          </li>
+
+          <!-- 2. Infosys -->
+          <li>
+            <div class="drive-card">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg"
+                class="drive-logo"
+                alt="Infosys Logo"
+              />
+              <div class="drive-details">
+                <h3>Infosys</h3>
+                <p>Role: System Engineer</p>
+                <div class="tags">
+                  <span class="tag">0–2 Years</span>
+                  <span class="tag">Hybrid</span>
+                  <span class="tag deadline">Ends: 15 April 2026</span>
+                </div>
+                <a href="{{ url_for('open_page', pagename='14') }}" target="_blank" class="apply-btn">Apply Now
+</a>
+
+              </div>
+            </div>
+          </li>
+
+          <!-- 3. Amazon -->
+          <li>
+            <div class="drive-card">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
+                class="drive-logo"
+                alt="Amazon Logo"
+              />
+              <div class="drive-details">
+                <h3>Amazon</h3>
+                <p>Role: Software Development Engineer</p>
+                <div class="tags">
+                  <span class="tag">PAN India</span>
+                  <span class="tag">Online Test</span>
+                  <span class="tag deadline">Ends: 25 April 2026</span>
+                </div>
+                 <a href="{{ url_for('open_page', pagename='03') }}" target="_blank" class="apply-btn">Apply Now
+</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <footer>Select your interested domain to start your career journey</footer>
+  </body>
+</html>

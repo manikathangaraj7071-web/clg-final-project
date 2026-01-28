@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Domain Selection</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #1e3c72, #2a5298);
+        text-align: center;
+        color: white;
+      }
+
+      .container {
+        margin-top: 80px;
+      }
+
+      .domain-btn {
+        display: block;
+        width: 300px;
+        margin: 15px auto;
+        padding: 15px;
+        font-size: 18px;
+        border-radius: 8px;
+        background: white;
+        color: #1e3c72;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .domain-btn:hover {
+        background: #ffd700;
+        color: black;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Select Your Company</h1>
+
+      <a class="domain-btn" href="{{ url_for('open_page', pagename='16') }}">
+        Accenture
+      </a>
+
+      <a class="domain-btn" href="{{ url_for('open_page', pagename='17') }}">
+        Deloitte
+      </a>
+
+      <a class="domain-btn" href="{{ url_for('open_page', pagename='06') }}">
+        IBM
+      </a>
+
+      <a class="domain-btn" href="{{ url_for('open_page', pagename='11') }}">
+        TCS (Tata Consultancy Services)
+      </a>
+
+      <a class="domain-btn" href="{{ url_for('open_page', pagename='18') }}">
+        Wipro
+      </a>
+
+      <a class="domain-btn" href="{{ url_for('open_page', pagename='03') }}">
+        Amazon
+      </a>
+
+      <a class="domain-btn" href="{{ url_for('open_page', pagename='05') }}">
+        Google
+      </a>
+
+      <a class="domain-btn" href="{{ url_for('open_page', pagename='04') }}">
+        Microsoft
+      </a>
+
+      <a class="domain-btn" href="{{ url_for('open_page', pagename='19') }}">
+        Genpact
+      </a>
+    </div>
+  </body>
+</html>
